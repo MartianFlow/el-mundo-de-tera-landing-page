@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-special: 'Special Elite', system-ui;
+
+  --color-warm-50: #fdf8f0;
+  --color-warm-100: #f5ebe0;
+  --color-warm-200: #e5cfb2;
+  --color-warm-300: #d4b896;
+  --color-warm-400: #b8956f;
+  --color-warm-500: #a07553;
+  --color-warm-600: #8b5e3c;
+  --color-warm-700: #6d4730;
+  --color-warm-800: #4a3020;
+  --color-warm-900: #2d1b12;
+
+  --color-cream: #e5cfb2;
+  --color-linen: #f0e6d6;
+  --color-leather: #8b5e3c;
+  --color-thread: #c0392b;
+  --color-paper: #e5cfb2;
+  --color-ink: #2d1b12;
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-linen);
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* GPU-accelerated animation targets */
+.anim-target {
+  will-change: transform, opacity;
+  contain: layout style paint;
+}
+
+/* Glassmorphism & Premium UI */
+/* .bg-grain {
+  position: relative;
+} */
+
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.shadow-premium {
+  box-shadow: 
+    0 10px 20px -5px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+    0 20px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-paper {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Special Elite font class */
+.font-special {
+  font-family: var(--font-special);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .font-display {
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Smooth scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-warm-300);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-400);
+}
